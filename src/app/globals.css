@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+/* include utility classes in streamdown */
+@source '../../node_modules/streamdown/dist/index.js';
+
+/* custom variant for setting dark mode programmatically */
+@custom-variant dark (&:is(.dark, .dark *));
+
+/* include plugins */
+@plugin "tailwindcss-animate";
+
+/* Samsung brand design tokens (light mode) */
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(220 15% 10%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(220 15% 10%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(220 15% 10%);
+  --primary: hsl(3 79% 49%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(216 12% 95%);
+  --secondary-foreground: hsl(220 15% 10%);
+  --muted: hsl(216 12% 95%);
+  --muted-foreground: hsl(216 10% 46%);
+  --accent: hsl(216 12% 95%);
+  --accent-foreground: hsl(220 15% 10%);
+  --destructive: hsl(0 72% 40%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(216 12% 90%);
+  --input: hsl(216 12% 90%);
+  --ring: hsl(3 79% 49%);
+  --chart-1: hsl(3 79% 49%);
+  --chart-2: hsl(199 100% 40%);
+  --chart-3: hsl(261 42% 49%);
+  --chart-4: hsl(220 84% 37%);
+  --chart-5: hsl(308 40% 40%);
+  --sidebar-background: hsl(0 0% 98%);
+  --sidebar-foreground: hsl(216 10% 26%);
+  --sidebar-primary: hsl(3 79% 49%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(216 12% 95%);
+  --sidebar-accent-foreground: hsl(220 15% 10%);
+  --sidebar-border: hsl(216 12% 91%);
+  --sidebar-ring: hsl(3 79% 49%);
+  --radius: 0.5rem;
+  --sidebar: hsl(0 0% 98%);
+}
+
+/* Samsung brand design tokens (dark mode) */
+.dark {
+  --background: hsl(220 15% 6%);
+  --foreground: hsl(0 0% 98%);
+  --card: hsl(220 15% 6%);
+  --card-foreground: hsl(0 0% 98%);
+  --popover: hsl(220 15% 6%);
+  --popover-foreground: hsl(0 0% 98%);
+  --primary: hsl(3 77% 59%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(220 12% 15%);
+  --secondary-foreground: hsl(0 0% 98%);
+  --muted: hsl(220 12% 15%);
+  --muted-foreground: hsl(216 10% 64%);
+  --accent: hsl(220 12% 15%);
+  --accent-foreground: hsl(0 0% 98%);
+  --destructive: hsl(3 79% 35%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --border: hsl(220 12% 15%);
+  --input: hsl(220 12% 15%);
+  --ring: hsl(3 77% 59%);
+  --chart-1: hsl(3 79% 49%);
+  --chart-2: hsl(199 100% 40%);
+  --chart-3: hsl(261 42% 49%);
+  --chart-4: hsl(220 84% 37%);
+  --chart-5: hsl(308 40% 40%);
+  --sidebar-background: hsl(220 15% 8%);
+  --sidebar-foreground: hsl(216 12% 95%);
+  --sidebar-primary: hsl(3 77% 59%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(220 12% 15%);
+  --sidebar-accent-foreground: hsl(216 12% 95%);
+  --sidebar-border: hsl(220 12% 15%);
+  --sidebar-ring: hsl(3 77% 59%);
+  --sidebar: hsl(220 15% 8%);
+}
+
+/* define theme */
+@theme {
+  --font-sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-mono: "Courier New", Courier, monospace;
+
+  --breakpoint-toast-mobile: 600px;
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar-background);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility -webkit-overflow-scrolling-touch {
+  -webkit-overflow-scrolling: touch;
+}
+
+@utility touch-pan-y {
+  touch-action: pan-y;
+}
+
+@utility overscroll-behavior-contain {
+  overscroll-behavior: contain;
+}
+
+@layer utilities {
+  :root {
+    --foreground-rgb: 0, 0, 0;
+    --background-start-rgb: 214, 219, 220;
+    --background-end-rgb: 255, 255, 255;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --foreground-rgb: 255, 255, 255;
+      --background-start-rgb: 0, 0, 0;
+      --background-end-rgb: 0, 0, 0;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  html {
+    overflow-x: hidden;
+  }
+}
+
+.skeleton {
+  * {
+    pointer-events: none !important;
+  }
+
+  *[class^="text-"] {
+    color: transparent;
+    @apply rounded-md bg-foreground/20 select-none animate-pulse;
+  }
+
+  .skeleton-bg {
+    @apply bg-foreground/10;
+  }
+
+  .skeleton-div {
+    @apply bg-foreground/20 animate-pulse;
+  }
+}
+
+.ProseMirror {
+  outline: none;
+}
+
+.cm-editor,
+.cm-gutters {
+  @apply bg-background! dark:bg-zinc-800! outline-hidden! selection:bg-zinc-900!;
+}
+
+.ͼo.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground,
+.ͼo.cm-selectionBackground,
+.ͼo.cm-content::selection {
+  @apply bg-zinc-200! dark:bg-zinc-900!;
+}
+
+.cm-activeLine,
+.cm-activeLineGutter {
+  @apply bg-transparent!;
+}
+
+.cm-activeLine {
+  @apply rounded-r-sm!;
+}
+
+.cm-lineNumbers {
+  @apply min-w-7;
+}
+
+.cm-foldGutter {
+  @apply min-w-3;
+}
+
+.cm-lineNumbers .cm-activeLineGutter {
+  @apply rounded-l-sm!;
+}
+
+.suggestion-highlight {
+  @apply bg-blue-200 hover:bg-blue-300 dark:hover:bg-blue-400/50 dark:text-blue-50 dark:bg-blue-500/40;
+}
+
+/* minimal scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: --alpha(var(--muted-foreground) / 0.5);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* firefox scrollbar styling */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+@theme inline {
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

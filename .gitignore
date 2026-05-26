@@ -1,0 +1,46 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# build output
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# coverage
+coverage/
+*.lcov
+
+# logs
+*.log
+npm-debug.log*
+
+# dotenv environment files
+.env
+.env.local
+.env.*.local
+
+# caches
+.cache/
+.eslintcache
+.vercel/
+
+# editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# database (SQLite lives here)
+data/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite-journal
+*.sqlite3
+
+# uploaded sample files (not used by the template but reserved)
+uploads/
