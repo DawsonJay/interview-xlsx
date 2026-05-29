@@ -8,6 +8,7 @@ export async function GET() {
     .select({
       id: dataSource.id,
       fileName: dataSource.fileName,
+      sheetName: dataSource.sheetName,
       fileType: dataSource.fileType,
       rowCount: dataSource.rowCount,
       columnSchema: dataSource.columnSchema,
@@ -20,6 +21,7 @@ export async function GET() {
     dataSources: rows.map((row) => ({
       id: row.id,
       fileName: row.fileName,
+      sheetName: row.sheetName,
       fileType: row.fileType,
       rowCount: row.rowCount,
       columnCount: row.columnSchema.length,

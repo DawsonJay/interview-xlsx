@@ -44,3 +44,6 @@ data/
 
 # uploaded sample files (not used by the template but reserved)
 uploads/
+
+# local investigation notes (not for submission — see written-submission/)
+notes/

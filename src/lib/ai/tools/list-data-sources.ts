@@ -6,13 +6,14 @@ import { dataSource } from "@/db/schema";
 
 export const listDataSources = tool({
   description:
-    "List every uploaded data source (CSV/XLSX file). Returns each file's id, filename, column schema, and row count. Always call this before queryData so you know which id to query.",
+    "List every uploaded data source. Multi-sheet workbooks produce one entry per sheet (same fileName, different sheetName). Returns id, fileName, sheetName, column schema, and row count. Always call this before queryData so you know which id to query.",
   inputSchema: z.object({}),
   execute: async () => {
     const rows = await db
       .select({
         id: dataSource.id,
         fileName: dataSource.fileName,
+        sheetName: dataSource.sheetName,
         fileType: dataSource.fileType,
         rowCount: dataSource.rowCount,
         columnSchema: dataSource.columnSchema,
@@ -25,6 +26,7 @@ export const listDataSources = tool({
       dataSources: rows.map((row) => ({
         id: row.id,
         fileName: row.fileName,
+        sheetName: row.sheetName,
         fileType: row.fileType,
         rowCount: row.rowCount,
         columns: row.columnSchema.map((column) => ({

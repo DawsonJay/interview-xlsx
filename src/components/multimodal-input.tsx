@@ -54,8 +54,15 @@ export function MultimodalInput({
             });
             continue;
           }
-          const data = (await response.json()) as { fileName: string; rowCount: number };
-          uploaded.push(`${data.fileName} (${data.rowCount} rows)`);
+          const data = (await response.json()) as {
+            fileName: string;
+            sheets: Array<{ sheetName: string; rowCount: number }>;
+          };
+          const sheetCount = data.sheets?.length ?? 0;
+          const totalRows = data.sheets?.reduce((sum, s) => sum + s.rowCount, 0) ?? 0;
+          uploaded.push(
+            `${data.fileName} (${sheetCount} sheet${sheetCount === 1 ? "" : "s"}, ${totalRows} rows)`,
+          );
         }
         if (uploaded.length > 0) {
           toast({ type: "success", description: `Uploaded: ${uploaded.join(", ")}` });

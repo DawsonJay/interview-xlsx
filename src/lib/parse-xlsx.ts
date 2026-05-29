@@ -10,6 +10,10 @@ export type ParsedFile = {
   rowCount: number;
 };
 
+export type ParsedSheet = ParsedFile & {
+  sheetName: string;
+};
+
 const ACCEPTED_EXTENSIONS = ["xlsx", "xls", "csv"] as const;
 
 export type AcceptedExtension = (typeof ACCEPTED_EXTENSIONS)[number];
@@ -25,32 +29,49 @@ export function extensionFromFileName(fileName: string): AcceptedExtension | nul
 }
 
 /**
- * Parse an XLSX/XLS/CSV buffer into rows + a *raw* column schema.
+ * Parse every sheet in an XLSX/XLS/CSV buffer.
  *
- * The first sheet is used. The first row is treated as headers; remaining rows are
- * keyed by the cleaned header name.
+ * Each sheet is parsed independently. The first row is treated as headers;
+ * remaining rows are keyed by the cleaned header name.
  *
  * Type detection lives in `discoverColumnSchema` — see the TODO there.
  */
-export function parseSpreadsheet(buffer: Buffer): ParsedFile {
+export function parseWorkbook(buffer: Buffer): ParsedSheet[] {
   const workbook = XLSX.read(buffer, { type: "buffer", cellDates: true });
-  const sheetName = workbook.SheetNames[0];
-  if (!sheetName) {
-    return { columnSchema: [], rows: [], rowCount: 0 };
+
+  if (workbook.SheetNames.length === 0) {
+    return [];
   }
 
-  const worksheet = workbook.Sheets[sheetName];
-  if (!worksheet) {
-    return { columnSchema: [], rows: [], rowCount: 0 };
-  }
+  return workbook.SheetNames.map((sheetName) => {
+    const worksheet = workbook.Sheets[sheetName];
+    if (!worksheet) {
+      return { sheetName, columnSchema: [], rows: [], rowCount: 0 };
+    }
+    return parseSheet(worksheet, sheetName);
+  });
+}
 
+/** Placeholder schema so empty tabs (e.g. Notes) still appear in listDataSources. */
+export function emptySheetPlaceholderSchema(sheetName: string): ColumnSchemaEntry[] {
+  return [
+    {
+      name: "_sheet",
+      originalHeader: sheetName,
+      type: "unknown",
+      columnIndex: 0,
+    },
+  ];
+}
+
+function parseSheet(worksheet: XLSX.WorkSheet, sheetName: string): ParsedSheet {
   const matrix = XLSX.utils.sheet_to_json<unknown[]>(worksheet, {
     header: 1,
     defval: null,
   });
 
   if (matrix.length === 0) {
-    return { columnSchema: [], rows: [], rowCount: 0 };
+    return { sheetName, columnSchema: [], rows: [], rowCount: 0 };
   }
 
   const [headerRow, ...dataRows] = matrix;
@@ -71,7 +92,7 @@ export function parseSpreadsheet(buffer: Buffer): ParsedFile {
       return obj;
     });
 
-  return { columnSchema, rows, rowCount: rows.length };
+  return { sheetName, columnSchema, rows, rowCount: rows.length };
 }
 
 function normalizeCellValue(value: unknown): unknown {
@@ -86,7 +107,7 @@ function snakeCase(input: string): string {
     .trim()
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "_")
-    .replace(/^_+|_+$/g, "")
+    .replace(/^_+|_+$/g, "_")
     .replace(/_+/g, "_");
 }
 
@@ -94,24 +115,6 @@ function snakeCase(input: string): string {
  * Build the column-schema entries that get stored alongside each data source.
  *
  * TODO(candidate): infer real column types.
- *
- * Right now this stub just normalises headers to snake_case and marks every column
- * as `unknown`. That's good enough for the LLM to *list* what's in a file but useless
- * for anything that depends on knowing whether a column is numeric, a date, currency,
- * etc.
- *
- * Your task: sample the data rows (e.g. the first ~20 non-null values per column)
- * and classify each column into one of the `ColumnSchemaEntry["type"]` variants:
- *   "string" | "integer" | "float" | "boolean" | "date" | "datetime" | "currency"
- *
- * Stretch goals:
- *   - Populate `description` with a short, human-readable summary (you can call an
- *     LLM with the header + sample values; see `src/lib/ai/provider.ts` for the
- *     configured model).
- *   - Coerce values in `parseSpreadsheet` to the inferred type so downstream queries
- *     get real numbers/booleans/dates instead of strings.
- *   - Expose the inferred type through the `queryData` tool so the model can reason
- *     about it (e.g. ranges only make sense for numeric columns).
  */
 function discoverColumnSchema(
   headers: string[],

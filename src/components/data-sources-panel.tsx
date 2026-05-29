@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 type DataSource = {
   id: string;
   fileName: string;
+  sheetName: string | null;
   fileType: string;
   rowCount: number;
   columnCount: number;
@@ -38,7 +39,16 @@ export function DataSourcesPanel({
               <div className="min-w-0 flex-1">
                 <div className="truncate font-medium text-sm">{source.fileName}</div>
                 <div className="text-muted-foreground text-xs">
-                  {source.rowCount} rows · {source.columnCount} columns
+                  {source.sheetName ? (
+                    <>
+                      <span className="block truncate">{source.sheetName}</span>
+                      {source.rowCount} rows · {source.columnCount} columns
+                    </>
+                  ) : (
+                    <>
+                      {source.rowCount} rows · {source.columnCount} columns
+                    </>
+                  )}
                 </div>
               </div>
               <Button

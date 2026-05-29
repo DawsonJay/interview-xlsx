@@ -69,6 +69,8 @@ export const dataSource = sqliteTable(
       .primaryKey()
       .$defaultFn(() => crypto.randomUUID()),
     fileName: text("file_name").notNull(),
+    /** Excel tab name; null for legacy rows or single-sheet files without a named tab */
+    sheetName: text("sheet_name"),
     fileType: text("file_type").notNull(),
     columnSchema: text("column_schema", { mode: "json" })
       .$type<ColumnSchemaEntry[]>()

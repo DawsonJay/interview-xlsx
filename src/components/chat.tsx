@@ -18,6 +18,7 @@ type DataSourcesResponse = {
   dataSources: Array<{
     id: string;
     fileName: string;
+    sheetName: string | null;
     fileType: string;
     rowCount: number;
     columnCount: number;
